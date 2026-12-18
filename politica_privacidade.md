@@ -4,21 +4,21 @@ App: BMSViewer, publicado no Google Play como "BMS Battery Monitor: LiFePO4" (pa
 
 Desenvolvedor: Alan Spohr Perius
 
-Data de vigência: 2026-11-27
+Data de vigência: 2026-12-18
 
 Contato: alan.perius.mv@gmail.com
 
 O BMSViewer é um aplicativo Android que se conecta, por Bluetooth Low Energy (BLE), ao BMS (sistema de gerenciamento de bateria) de baterias JK, LiTime, JBD e Daly (só leitura; LiTime, JBD e Daly são experimentais), e lê aparelhos Victron (experimental) pelo anúncio Bluetooth, sem conectar e sem enviar nada ao aparelho; para isso precisa da chave de criptografia do aparelho, obtida no VictronConnect. O app mostra os dados na tela. Opcionalmente, você pode ligar o monitoramento remoto para enviar suas leituras, criptografadas de ponta a ponta, a outro celular seu ou de alguém que você autorizou (seção 5). O aplicativo só envia pedidos de leitura (no BMS JK: informações do dispositivo e das células; na bateria LiTime: um pedido de status; nos BMS JBD e Daly: só pedidos de leitura; nos aparelhos Victron: nada é enviado) e ativa notificações. Ele nunca altera nenhuma configuração do BMS e nunca pede pareamento Bluetooth; se o Android pedir, recuse.
 
-Opcionalmente, você também pode aceitar as estatísticas de uso (seção 6). Elas vêm desligadas por padrão, não levam nome, MAC nem leituras, e só são enviadas depois que você aceita.
+Opcionalmente, você também pode aceitar as estatísticas de uso (seção 6). Elas vêm desligadas por padrão, não levam nome, MAC nem leituras, e só são enviadas depois que você aceita. À parte disso, se o app não achar nenhuma bateria depois de duas buscas, ele oferece um formulário para você informar a marca da bateria e a do BMS. Nada desse formulário é enviado se você não tocar em Enviar (seção 5A).
 
 
 ## 1. Resumo
 
-- O monitoramento remoto e as estatísticas de uso são opcionais e vêm desligados. Se você não ligar o monitoramento remoto nem aceitar as estatísticas de uso, o aplicativo não envia dados para servidores do desenvolvedor nem de terceiros. Suas leituras ficam no seu celular, a menos que você as exporte ou ligue o monitoramento remoto. A leitura da bateria por Bluetooth funciona offline.
+- O monitoramento remoto e as estatísticas de uso são opcionais e ficam desligados por padrão. O formulário de marcas é opcional e só envia algo quando você toca em Enviar. Se você não fizer uma dessas três coisas, o app não envia dados aos servidores do desenvolvedor nem a terceiros. As leituras ficam no seu celular, a menos que você as exporte ou ligue o monitoramento remoto. Ler a bateria por Bluetooth funciona sem internet.
 - Se você ligar o monitoramento remoto, suas leituras são enviadas criptografadas de ponta a ponta ao servidor do desenvolvedor. As chaves de criptografia existem só no seu celular e nos celulares que você autorizar; por isso o desenvolvedor não consegue ler suas leituras.
-- O aplicativo declara as permissões de internet (INTERNET) e de estado da rede (ACCESS_NETWORK_STATE) só para o monitoramento remoto e para as estatísticas de uso opcionais. Elas não são usadas para mais nada: sem anúncios e sem relatórios de falha.
-- Sem anúncios e sem SDK de relatório de falhas. A única ferramenta de medição são as estatísticas de uso opcionais do Google Analytics for Firebase (seção 6), que você pode recusar ou desligar a qualquer momento.
+- O app declara as permissões INTERNET e ACCESS_NETWORK_STATE só para o monitoramento remoto, para as estatísticas de uso opcionais e para o formulário de marcas opcional (seção 5A). Elas não são usadas para mais nada.
+- Sem SDK de relatório de falhas. A única ferramenta de medição é a estatística de uso opcional do Google Analytics for Firebase (seção 6), que você pode recusar ou desligar quando quiser.
 - Sem conta, cadastro ou login. Sem compras.
 - As estatísticas de uso, se você aceitar, não levam nome, MAC ou endereço Bluetooth, nem leituras da bateria, e não usam o ID de publicidade (seção 6).
 
@@ -44,7 +44,7 @@ O aplicativo não usa sua localização, contatos, fotos, microfone, câmera nem
 - Localização aproximada e precisa (ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION), só Android 11 ou inferior: o Android exige essa permissão para escanear Bluetooth nessas versões. O app não lê nem guarda sua localização.
 - Serviço em primeiro plano (FOREGROUND_SERVICE, FOREGROUND_SERVICE_CONNECTED_DEVICE): manter a conexão Bluetooth com o BMS enquanto o app está em segundo plano, em dois casos (e, se você ligar o monitoramento remoto, também manter o app em execução para que as leituras criptografadas sejam enviadas no intervalo escolhido). (1) Por padrão ("Manter sempre conectado" desligado): se uma leitura ao vivo estiver em andamento quando você sai do app, a conexão é mantida por uma carência de cerca de 60 segundos; depois o app fecha a conexão e o serviço para. (2) Com "Manter sempre conectado" ligado: a conexão é mantida até você desligar a opção, tocar em Desconectar na notificação ou tocar em Parar no app. Quando este celular começa a enviar, o app liga essa opção e a trava nos Ajustes enquanto está enviando. Se você pausar o envio, ela continua ligada, mas pode ser desligada nos Ajustes; ao parar e apagar o envio, ela volta ao que era antes.
 - Notificações (POST_NOTIFICATIONS): usada só para a notificação desse serviço em primeiro plano. Ela mostra o percentual de carga e a potência e pode aparecer na tela de bloqueio. Se você negar a permissão, a conexão continua, mas sem aviso visível. O app não envia outras notificações; os alertas aparecem só dentro do app.
-- Internet (INTERNET) e estado da rede (ACCESS_NETWORK_STATE): usadas só se você ligar o monitoramento remoto (para enviar e receber leituras criptografadas e verificar se o celular está online) ou se aceitar as estatísticas de uso (seção 6). Não são usadas de outra forma. O app não pede a permissão do ID de publicidade (AD_ID).
+- Internet (INTERNET) e estado da rede (ACCESS_NETWORK_STATE): usadas só se você ligar o monitoramento remoto (para enviar e receber leituras cifradas e saber se o celular está online), se aceitar as estatísticas de uso (seção 6) ou quando tocar em Enviar no formulário de marcas (seção 5A). Não são usadas de outra forma. O app não pede a permissão do ID de publicidade (AD_ID).
 - Manter ativo (WAKE_LOCK): um wake lock parcial, mantido por no máximo 75 segundos. Cobre os 60 segundos de tolerância em segundo plano, a liberação do enlace Bluetooth e um ciclo de reconexão. É mantido mesmo com "Manter sempre conectado" desligado.
 
 O app não registra nenhum link no Android: nenhum link abre o aplicativo. Ele apenas abre a tela de configurações do sistema para o aplicativo, pelo recurso padrão do Android.
@@ -63,22 +63,36 @@ Tudo o que o app guarda no celular fica no armazenamento privado do app:
 - No celular que vê: uma cópia local, já descriptografada, das leituras recebidas nos últimos 7 dias, para mostrar a última leitura sem internet.
 - Se você usar o monitoramento remoto: a opção ligada/desligada, a lista de celulares autorizados, os códigos aleatórios de canal e de visualizador e as chaves de criptografia. O backup do Android continua desativado; nada disso é copiado para a nuvem.
 - Sua escolha sobre as estatísticas de uso (ligadas, desligadas ou ainda não escolhidas). Enquanto estão ligadas, o SDK do Google Analytics também guarda, no armazenamento privado do app, o identificador próprio desta instalação (o ID da instância do app).
+- O dia em que você enviou uma marca pela última vez, como um número de dias e nada mais: serve só para manter a oferta do formulário escondida por 30 dias. O que você digita no formulário fica só na memória enquanto o app está aberto e some ao fechar o app ou depois de um envio bem-sucedido.
 
 Fora a chave do Victron (no Keystore), o app não criptografa os dados em repouso; eles ficam no armazenamento privado do app no Android. O backup automático do Android (nuvem e transferência entre aparelhos) está desativado para o app.
 
 
 ## 5. Exportação, compartilhamento e monitoramento remoto
 
-- Com o monitoramento remoto desligado, o servidor do desenvolvedor não recebe nenhum dado. O desenvolvedor vê apenas as estatísticas de uso opcionais, no Google Analytics, se você as aceitou (seção 6).
+- Com o monitoramento remoto desligado e nenhum formulário de marcas enviado, o servidor do desenvolvedor não recebe dado nenhum. O desenvolvedor vê então apenas as estatísticas de uso opcionais, no Google Analytics, se você as aceitou (seção 6).
 - Com ele ligado, o celular que envia criptografa cada leitura no próprio celular antes de enviá-la. Os celulares autorizados baixam e descriptografam. As chaves ficam só nesses celulares; o desenvolvedor não consegue ler as leituras.
 - O que é enviado, tudo criptografado de ponta a ponta: carga, tensão, corrente e potência; capacidade, carga restante e a estimativa de duração; número de células, a menor e a maior tensão e a diferença; temperaturas; alarmes e a marca do BMS; no banco, quantas baterias são, quantas foram lidas e a menor carga. Deste celular: se está na tomada, carga e temperatura, tipo de internet, se o Bluetooth está lendo a bateria ou foi parado, o intervalo de envio, economia de bateria, se as notificações estão permitidas, último reinício, o número de reinícios do celular (um contador do Android, usado só para saber se o celular reiniciou; sozinho, não identifica o aparelho), tempo desde que ligou, quantidade de leituras guardadas, versão do app e se está enviando. E o nome que cada celular autorizado escolher. Não é enviado: localização por GPS, nome, e-mail, endereço Bluetooth da bateria, senha da bateria, apelido da bateria nem a chave dos aparelhos Victron.
-- O que o servidor guarda: as leituras criptografadas; os códigos de canal e de visualizador, guardados só como hash; e metadados de pareamento e de uso (quais celulares visualizadores estão ligados a um canal, entradas de visualizadores, e horários, números de sequência, época da chave e tamanhos dos envios). O servidor não tem conta, e-mail, nome, identificador do aparelho, identificador de publicidade nem localização.
-- Endereço IP: o provedor de hospedagem (Railway, EUA) pode registrar o endereço IP em seus logs técnicos; o app e o servidor não armazenam o endereço IP. Para limitar abusos, o servidor usa apenas um hash de curta duração, com sal diário, do prefixo do endereço IP, mantido na memória para limitar a taxa de requisições.
-- O servidor do monitoramento remoto fica na Railway, que trata os dados em nome do desenvolvedor. Nada nele é vendido nem usado para publicidade ou análise de uso. As estatísticas de uso opcionais (seção 6) não passam por esse servidor; vão para o Google.
+- O que o servidor guarda: as leituras criptografadas; os códigos de canal e de visualizador, guardados só como hash; e metadados de pareamento e de uso (quais celulares visualizadores estão ligados a um canal, entradas de visualizadores, e horários, números de sequência, época da chave e tamanhos dos envios). O servidor não tem conta, e-mail, nome, identificador do aparelho, identificador de publicidade nem localização. Para o formulário de marcas, veja a seção 5A.
+- Endereço IP: nosso banco de dados e os registros da nossa aplicação não guardam endereço IP; os registros de rede do nosso provedor de hospedagem (Railway, EUA) podem guardar. Para limitar abusos, o servidor usa só um hash de curta duração, com sal diário, do prefixo do IP, mantido na memória para limitar a frequência. O formulário de marcas usa o mesmo limitador.
+- O servidor fica na Railway, que processa dados em nome do desenvolvedor. Nada nele é vendido nem usado para publicidade. Os registros do formulário de marcas servem só para decidir quais marcas de bateria apoiar a seguir. As estatísticas de uso opcionais (seção 6) não passam por este servidor; vão para o Google.
 - O pareamento é feito só por um código que você digita, confirmado com um número de verificação nos dois celulares. Você decide quem pode ver: só as pessoas que você autorizar. Remover um visualizador revoga o acesso dele quando o servidor confirma; se não confirmar, o app avisa.
 - Na tela de Histórico você pode exportar um arquivo CSV pela folha de compartilhamento do Android. Isso só acontece quando você toca em exportar. O app cria um arquivo temporário para o compartilhamento. O arquivo contém horários em UTC e as leituras, sem identificador da bateria, apelido nem endereço Bluetooth.
 - O app, por conta própria, não envia o CSV a lugar nenhum. Você escolhe o app de destino e, a partir daí, vale a política de privacidade desse app.
 - O app não vende dados. Além das estatísticas de uso opcionais enviadas ao Google (seção 6), ele não compartilha dados com terceiros por conta própria.
+
+## 5A. Formulário opcional de marcas
+
+Se duas buscas seguidas não acharem nenhuma bateria, o app mostra um cartão que oferece um formulário para a marca da sua bateria e a marca do BMS dela, para sabermos quais marcas faltam. Enviar é escolha sua: nada sai do celular se você não tocar em Enviar, e você pode fechar o formulário em "Voltar".
+
+O que é enviado ao tocar em Enviar: as duas marcas exatamente como você digitou (texto livre, até 40 caracteres cada, e pelo menos uma); a versão do app; a plataforma (Android ou iOS); o idioma do app; e, se uma busca terminou nesta sessão, uma faixa de quantos dispositivos Bluetooth desconhecidos havia por perto ("0", "1 a 3", "4 a 10" ou "11 ou mais"). O servidor registra também o dia, sem a hora. Não é enviado: nomes, MAC, endereços Bluetooth ou qualquer outro identificador de um aparelho que a busca encontrou, seu nome, e-mail, telefone, localização, modelo do celular nem qualquer código que identifique seu celular ou esta instalação. Não digite dados pessoais no formulário.
+
+Como é guardado: no banco de dados do desenvolvedor na Railway (EUA), em uma tabela própria, com conexão criptografada. O registro não tem conta, código de instalação nem ligação com suas leituras, suas estatísticas de uso ou o monitoramento remoto. Nosso banco de dados e os registros da nossa aplicação não guardam endereço IP; os registros de rede do nosso provedor de hospedagem podem guardar (seção 5). O registro não tem identificador, então um envio específico não pode ser achado por quem o enviou. Os registros são apagados automaticamente após cerca de um ano (365 dias). Se você digitou algo de que se arrependeu, escreva ao e-mail de contato com o texto exato e o dia aproximado, e o desenvolvedor tentará achar por esse texto e apagar.
+
+Para que serve: decidir quais marcas de bateria e de BMS adicionar. Não é vendido, não é compartilhado com terceiros, não é usado para publicidade e não é combinado com outros dados.
+
+Base legal: seu consentimento, dado ao tocar em Enviar (LGPD art. 7, I; GDPR art. 6(1)(a)). Se você não enviar, nada é coletado.
+
 
 ## 6. Estatísticas de uso opcionais (Google Analytics for Firebase)
 
@@ -87,7 +101,7 @@ As estatísticas de uso são opcionais e vêm desligadas por padrão. O app perg
 
 ### O que é enviado, só depois de você aceitar
 
-- Quais telas e recursos você usa, por exemplo as telas que abre, o resultado de uma busca Bluetooth, exportar ou apagar o histórico, mudar um alerta e mudar o idioma, o tema ou a opção "Manter sempre conectado". Cada um é um evento com valores fixos de uma lista fechada; não há texto livre.
+- Quais telas e recursos você usa, por exemplo as telas que abre, o resultado de uma busca Bluetooth, exportar ou apagar o histórico, mudar um alerta e mudar o idioma, o tema ou a opção "Manter sempre conectado". Cada um é um evento com valores fixos de uma lista fechada; não há texto livre. Também códigos fixos sobre a busca: quantos dispositivos Bluetooth desconhecidos havia por perto (uma faixa como "1 a 3"), qual foi a tentativa de uma busca, tenha ela achado uma bateria ou não ("primeira", "segunda", "terceira ou mais"), se o aviso do Bluetooth foi aceito ou recusado, se o formulário de marcas foi mostrado, aberto, fechado ou enviado (nunca o que você digitou) e o resultado de uma busca que falhou (Bluetooth desligado, Localização desligada, permissão, outro).
 - A marca e a família das baterias que você adiciona, verifica ou remove (por exemplo JK, LiTime, JBD, Daly, Victron); quantas baterias você tem salvas, em faixas; se você usa um banco de baterias, quantas baterias ele tem, o tipo de ligação e se há marcas misturadas; e se você usa o monitoramento remoto (papel, intervalo de envio e resultado do pareamento, como códigos fixos).
 - Códigos de resultado e de erro de uma lista fixa (por exemplo Bluetooth desligado, bateria não encontrada, chave salva ou não). Nunca uma mensagem de erro nem texto produzido pelo celular ou pela bateria.
 - Algumas configurações e contagens do app, como propriedades de usuário com valores fixos: marcas das baterias, número de baterias e de alertas em faixas, se você usa banco ou Victron, papel no monitoramento remoto, "Manter sempre conectado", idioma e tema.
@@ -140,7 +154,8 @@ Como as estatísticas não levam nome nem e-mail, o desenvolvedor não consegue 
 - Dados remotos, leituras criptografadas: apagadas do servidor automaticamente após 7 dias.
 - Dados remotos, registro do canal e metadados (vínculos entre celulares, entradas de visualizadores, horários, números de sequência, época da chave e tamanhos dos envios): mantidos até 180 dias sem receber envio e depois apagados (7 dias, se o canal nunca recebeu nenhum envio e nenhum visualizador foi autorizado). Visualizadores sem uso por 180 dias também são apagados. Pareamentos expirados e visualizadores pendentes são apagados após 1 hora.
 - "Parar e apagar dados do servidor" no app apaga a cópia do servidor assim: se o servidor aceita o pedido, apaga na hora; se não há internet, o pedido fica pendente e o app tenta de novo; se o acesso for recusado (o celular perdeu o acesso), o app apaga os dados do celular mas não consegue confirmar no servidor, e a cópia de lá some sozinha pelo prazo de retenção. Remover um visualizador revoga o acesso dele quando o servidor confirma; se não confirmar, o app avisa. O servidor não guarda e-mail, nome nem outra identificação sua, então o desenvolvedor não tem como localizar seus dados a partir de um e-mail: apague pelo app ou espere a expiração automática.
-- Não há backups do banco de dados configurados (nem cópias agendadas, nem recuperação a um ponto no tempo). Se isso mudar, esta política é atualizada antes.
+- Não há backups agendados do banco de dados nem recuperação a um ponto no tempo configurados. O provedor de hospedagem (Railway) pode fazer um backup, por exemplo antes de uma atualização de segurança do banco, e pode guardá-lo por cerca de 30 dias. Dados já apagados do servidor, inclusive leituras criptografadas, ainda podem existir nesse backup até ele expirar.
+- Registros do formulário de marcas: apagados automaticamente após cerca de um ano (365 dias). Um registro apagado ainda pode existir em um backup feito pelo provedor de hospedagem até esse backup expirar (cerca de 30 dias, conforme verificado em 2026-12-18).
 - Um CSV exportado é um arquivo separado, fora do app; apague-o você mesmo no local onde o salvou ou enviou.
 
 ## 8. Crianças
@@ -150,7 +165,7 @@ O aplicativo não é direcionado a crianças e não trata conscientemente dados 
 
 ## 9. Alterações
 
-Mudanças nesta política serão publicadas nesta página com nova data de vigência. Data de vigência 2026-11-27: incluídas as estatísticas de uso opcionais (Google Analytics for Firebase), seção 6, e a relação delas com o monitoramento remoto. Data de vigência 2026-11-22: incluídos o monitoramento remoto opcional e a leitura de aparelhos Victron.
+Mudanças nesta política serão publicadas nesta página com nova data de vigência. Data de vigência 2026-12-18: incluído o formulário opcional de marcas (seção 5A) e os códigos de busca da seção 6. Data de vigência 2026-11-27: incluídas as estatísticas de uso opcionais (Google Analytics for Firebase), seção 6, e a relação delas com o monitoramento remoto. Data de vigência 2026-11-22: incluídos o monitoramento remoto opcional e a leitura de aparelhos Victron.
 
 
 ## 10. Contato
