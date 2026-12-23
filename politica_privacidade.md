@@ -4,7 +4,7 @@ App: BMSViewer, publicado no Google Play como "BMS Battery Monitor: LiFePO4" (pa
 
 Desenvolvedor: Alan Spohr Perius
 
-Data de vigência: 2026-12-22
+Data de vigência: 2026-12-23
 
 Contato: alan.perius.mv@gmail.com
 
@@ -84,9 +84,9 @@ Fora a chave do Victron (no Keystore), o app não criptografa os dados em repous
 
 ## 5A. Formulário opcional de marcas
 
-Se duas buscas seguidas não acharem nenhuma bateria, o app mostra um cartão que oferece um formulário para a marca da sua bateria e a marca do BMS dela, para sabermos quais marcas faltam. Enviar é escolha sua: nada sai do celular se você não tocar em Enviar, e você pode fechar o formulário em "Voltar".
+Se duas buscas seguidas não acharem nenhuma bateria, o app mostra um cartão que oferece um formulário para a marca da sua bateria e a marca do BMS dela, para sabermos quais marcas faltam. O formulário também tem um campo opcional para o nome do app que você usa com esta bateria ("Qual app você usa com esta bateria?"): texto livre, até 40 caracteres, com a mesma regra das marcas. Enviar é escolha sua: nada sai do celular se você não tocar em Enviar, e você pode fechar o formulário em "Voltar".
 
-O que é enviado ao tocar em Enviar: as duas marcas exatamente como você digitou (texto livre, até 40 caracteres cada, e pelo menos uma); a versão do app; a plataforma (Android ou iOS); o idioma do app; e, se uma busca terminou nesta sessão, uma faixa de quantos dispositivos Bluetooth desconhecidos havia por perto ("0", "1 a 3", "4 a 10" ou "11 ou mais"). O servidor registra também o dia, sem a hora. Não é enviado: nomes, MAC, endereços Bluetooth ou qualquer outro identificador de um aparelho que a busca encontrou, seu nome, e-mail, telefone, localização, modelo do celular nem qualquer código que identifique seu celular ou esta instalação. Não digite dados pessoais no formulário.
+O que é enviado ao tocar em Enviar: as duas marcas e o nome do app exatamente como você digitou (texto livre, até 40 caracteres cada, e pelo menos um dos três); a versão do app; a plataforma (Android ou iOS); o idioma do app; e, se uma busca terminou nesta sessão, uma faixa de quantos dispositivos Bluetooth desconhecidos havia por perto ("0", "1 a 3", "4 a 10" ou "11 ou mais"). O servidor registra também o dia, sem a hora. Não é enviado: nomes, MAC, endereços Bluetooth ou qualquer outro identificador de um aparelho que a busca encontrou, seu nome, e-mail, telefone, localização, modelo do celular nem qualquer código que identifique seu celular ou esta instalação. Não digite dados pessoais no formulário.
 
 Como é guardado: no banco de dados do desenvolvedor na Railway (EUA), em uma tabela própria, com conexão criptografada. O registro não tem conta, código de instalação nem ligação com suas leituras, suas estatísticas de uso ou o monitoramento remoto. Nosso banco de dados e os registros da nossa aplicação não guardam endereço IP; os registros de rede do nosso provedor de hospedagem podem guardar (seção 5). O registro não tem identificador, então um envio específico não pode ser achado por quem o enviou. Os registros são apagados automaticamente após cerca de um ano (365 dias). Se você digitou algo de que se arrependeu, escreva ao e-mail de contato com o texto exato e o dia aproximado, e o desenvolvedor tentará achar por esse texto e apagar.
 

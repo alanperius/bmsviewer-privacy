@@ -4,7 +4,7 @@ App: BMSViewer, listed on Google Play as "BMS Battery Monitor: LiFePO4" (package
 
 Developer: Alan Spohr Perius
 
-Effective date: 2026-12-22
+Effective date: 2026-12-23
 
 Contact: alan.perius.mv@gmail.com
 
@@ -84,9 +84,9 @@ Apart from the Victron key (in the Keystore), the app does not encrypt data at r
 
 ## 5A. Optional brand form
 
-If two searches in a row find no battery, the app shows a card that offers a form for the brand of your battery and of its BMS, so we learn which brands are missing. Sending is your choice: nothing leaves the phone unless you tap Send, and you can close the form with "Back".
+If two searches in a row find no battery, the app shows a card that offers a form for the brand of your battery and of its BMS, so we learn which brands are missing. The form also has one optional field for the name of the app you use with this battery ("Which app do you use with this battery?"): free text, up to 40 characters, with the same rule as the brands. Sending is your choice: nothing leaves the phone unless you tap Send, and you can close the form with "Back".
 
-What is sent when you tap Send: the two brands exactly as you typed them (free text, up to 40 characters each, and at least one of them); the app version; the platform (Android or iOS); the app language; and, if a search finished in this session, a range for how many unknown Bluetooth devices were nearby ("0", "1 to 3", "4 to 10" or "11 or more"). The server also records the day, without a time of day. Not sent: names, MAC or Bluetooth addresses or any other identifier of a device you scanned, your name, e-mail, phone number, location, phone model, or any code that identifies your phone or this installation. Please do not type personal information in the form.
+What is sent when you tap Send: the two brands and the app name exactly as you typed them (free text, up to 40 characters each, and at least one of the three); the app version; the platform (Android or iOS); the app language; and, if a search finished in this session, a range for how many unknown Bluetooth devices were nearby ("0", "1 to 3", "4 to 10" or "11 or more"). The server also records the day, without a time of day. Not sent: names, MAC or Bluetooth addresses or any other identifier of a device you scanned, your name, e-mail, phone number, location, phone model, or any code that identifies your phone or this installation. Please do not type personal information in the form.
 
 How it is stored: in the developer's database on Railway (USA), in a table of its own, over an encrypted connection. The record has no account, no installation code and no link to your readings, your usage statistics or remote monitoring. Our database and our application logs keep no IP address; our hosting provider's network logs may (section 5). The record carries no identifier, so a particular submission cannot be found by who sent it. Records are deleted automatically after about a year (365 days). If you typed something you regret, write to the contact e-mail with the exact text and the approximate day, and the developer will try to find it by that text and delete it.
 
