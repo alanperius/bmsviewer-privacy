@@ -84,7 +84,7 @@ Fora a chave do Victron (no Keystore), o app não criptografa os dados em repous
 
 ## 5A. Formulário opcional de marcas
 
-Se duas buscas seguidas não acharem nenhuma bateria, o app mostra um cartão que oferece um formulário para a marca da sua bateria e a marca do BMS dela, para sabermos quais marcas faltam. O formulário também tem um campo opcional para o nome do app que você usa com esta bateria ("Qual app você usa com esta bateria?"): texto livre, até 40 caracteres, com a mesma regra das marcas. Enviar é escolha sua: nada sai do celular se você não tocar em Enviar, e você pode fechar o formulário em "Voltar".
+Se duas buscas seguidas não acharem nenhuma bateria, o app mostra um cartão que oferece um formulário para a marca da sua bateria e a marca do BMS dela, para sabermos quais marcas faltam. A partir da versão 0.0.7.9 do app, o formulário também tem um campo opcional para o nome do app que você usa com esta bateria ("Qual app você usa com esta bateria?"): texto livre, até 40 caracteres, com a mesma regra das marcas. Enviar é escolha sua: nada sai do celular se você não tocar em Enviar, e você pode fechar o formulário em "Voltar".
 
 O que é enviado ao tocar em Enviar: as duas marcas e o nome do app exatamente como você digitou (texto livre, até 40 caracteres cada, e pelo menos um dos três); a versão do app; a plataforma (Android ou iOS); o idioma do app; e, se uma busca terminou nesta sessão, uma faixa de quantos dispositivos Bluetooth desconhecidos havia por perto ("0", "1 a 3", "4 a 10" ou "11 ou mais"). O servidor registra também o dia, sem a hora. Não é enviado: nomes, MAC, endereços Bluetooth ou qualquer outro identificador de um aparelho que a busca encontrou, seu nome, e-mail, telefone, localização, modelo do celular nem qualquer código que identifique seu celular ou esta instalação. Não digite dados pessoais no formulário.
 
@@ -186,7 +186,7 @@ Mudanças nesta política serão publicadas nesta página com nova data de vigê
 
 2026-12-22: ajustamos a introdução e as seções 3, 4, 5 e 7 ao relatório opcional de dispositivo Bluetooth, acrescentamos detalhes à seção 5B e renomeamos um título da seção 6.
 
-2026-12-23: acrescentamos o campo opcional do nome do app ao formulário de marcas (seção 5A).
+2026-12-23: acrescentamos o campo opcional do nome do app ao formulário de marcas (seção 5A), a partir da versão 0.0.7.9 do app.
 
 
 ## 10. Contato

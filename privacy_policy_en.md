@@ -84,7 +84,7 @@ Apart from the Victron key (in the Keystore), the app does not encrypt data at r
 
 ## 5A. Optional brand form
 
-If two searches in a row find no battery, the app shows a card that offers a form for the brand of your battery and of its BMS, so we learn which brands are missing. The form also has one optional field for the name of the app you use with this battery ("Which app do you use with this battery?"): free text, up to 40 characters, with the same rule as the brands. Sending is your choice: nothing leaves the phone unless you tap Send, and you can close the form with "Back".
+If two searches in a row find no battery, the app shows a card that offers a form for the brand of your battery and of its BMS, so we learn which brands are missing. From app version 0.0.7.9, the form also has one optional field for the name of the app you use with this battery ("Which app do you use with this battery?"): free text, up to 40 characters, with the same rule as the brands. Sending is your choice: nothing leaves the phone unless you tap Send, and you can close the form with "Back".
 
 What is sent when you tap Send: the two brands and the app name exactly as you typed them (free text, up to 40 characters each, and at least one of the three); the app version; the platform (Android or iOS); the app language; and, if a search finished in this session, a range for how many unknown Bluetooth devices were nearby ("0", "1 to 3", "4 to 10" or "11 or more"). The server also records the day, without a time of day. Not sent: names, MAC or Bluetooth addresses or any other identifier of a device you scanned, your name, e-mail, phone number, location, phone model, or any code that identifies your phone or this installation. Please do not type personal information in the form.
 
@@ -186,7 +186,7 @@ Changes to this policy will be published on this page with a new effective date.
 
 2026-12-22: made the introduction and sections 3, 4, 5 and 7 consistent with the optional Bluetooth device report, added details to section 5B and renamed a heading in section 6.
 
-2026-12-23: added the optional app name field to the brand form (section 5A).
+2026-12-23: added the optional app name field to the brand form (section 5A), from app version 0.0.7.9.
 
 
 ## 10. Contact
