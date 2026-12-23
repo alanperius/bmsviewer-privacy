@@ -10,7 +10,7 @@ Contato: alan.perius.mv@gmail.com
 
 O BMSViewer é um aplicativo Android que se conecta, por Bluetooth Low Energy (BLE), ao BMS (sistema de gerenciamento de bateria) de baterias JK, LiTime, JBD e Daly (só leitura; LiTime, JBD e Daly são experimentais), e lê aparelhos Victron (experimental) pelo anúncio Bluetooth, sem conectar e sem enviar nada ao aparelho; para isso precisa da chave de criptografia do aparelho, obtida no VictronConnect. O app mostra os dados na tela. Opcionalmente, você pode ligar o monitoramento remoto para enviar suas leituras, criptografadas de ponta a ponta, a outro celular seu ou de alguém que você autorizou (seção 5). O aplicativo só envia pedidos de leitura (no BMS JK: informações do dispositivo e das células; na bateria LiTime: um pedido de status; nos BMS JBD e Daly: só pedidos de leitura; nos aparelhos Victron: nada é enviado) e ativa notificações. Ele nunca altera nenhuma configuração do BMS e nunca pede pareamento Bluetooth; se o Android pedir, recuse.
 
-Opcionalmente, você também pode aceitar as estatísticas de uso (seção 6). Elas vêm desligadas por padrão, não levam nome, MAC nem leituras, e só são enviadas depois que você aceita. À parte disso, se o app não achar nenhuma bateria depois de duas buscas, ele oferece um formulário para você informar a marca da bateria e a do BMS. Nada desse formulário é enviado se você não tocar em Enviar (seção 5A). Nas versões com identificação de dispositivos, você também pode enviar um relatório sobre um aparelho Bluetooth que o app não reconheceu, somente quando tocar em Enviar (seção 5B).
+Opcionalmente, você também pode aceitar as estatísticas de uso (seção 6). Elas vêm desligadas por padrão, não levam nome, MAC nem leituras, e só são enviadas depois que você aceita. À parte disso, se o app não achar nenhuma bateria depois de duas buscas, ele oferece um formulário para você informar a marca da bateria e a do BMS e, se quiser, o nome do app que você usa. Nada desse formulário é enviado se você não tocar em Enviar (seção 5A). Nas versões com identificação de dispositivos, você também pode enviar um relatório sobre um aparelho Bluetooth que o app não reconheceu, somente quando tocar em Enviar (seção 5B).
 
 
 ## 1. Resumo
@@ -63,7 +63,7 @@ Tudo o que o app guarda no celular fica no armazenamento privado do app:
 - No celular que vê: uma cópia local, já descriptografada, das leituras recebidas nos últimos 7 dias, para mostrar a última leitura sem internet.
 - Se você usar o monitoramento remoto: a opção ligada/desligada, a lista de celulares autorizados, os códigos aleatórios de canal e de visualizador e as chaves de criptografia. O backup do Android continua desativado; nada disso é copiado para a nuvem.
 - Sua escolha sobre as estatísticas de uso (ligadas, desligadas ou ainda não escolhidas). Enquanto estão ligadas, o SDK do Google Analytics também guarda, no armazenamento privado do app, o identificador próprio desta instalação (o ID da instância do app).
-- O dia em que você enviou uma marca pela última vez, como um número de dias e nada mais: serve só para manter a oferta do formulário escondida por 30 dias. O que você digita no formulário fica só na memória enquanto o app está aberto e some ao fechar o app ou depois de um envio bem-sucedido.
+- O dia em que você enviou o formulário de marcas pela última vez, como um número de dias e nada mais: serve só para manter a oferta do formulário escondida por 30 dias. O que você digita no formulário fica só na memória enquanto o app está aberto e some ao fechar o app ou depois de um envio bem-sucedido.
 - Se você usar o relatório de aparelho Bluetooth (seção 5B): até três números de dia (em UTC) das suas últimas tentativas de enviar um relatório, e nada mais. Servem só para limitar este celular a 3 relatórios em 30 dias. A tentativa continua contando se a rede ou o servidor falhar; não conta se o servidor rejeitar o relatório como inválido ou por limite de envios. Os números antigos são descartados em uma tentativa posterior.
 
 Fora a chave do Victron (no Keystore), o app não criptografa os dados em repouso; eles ficam no armazenamento privado do app no Android. O backup automático do Android (nuvem e transferência entre aparelhos) está desativado para o app.
@@ -185,6 +185,8 @@ Mudanças nesta política serão publicadas nesta página com nova data de vigê
 2026-12-21: acrescentamos a descrição do relatório opcional de dispositivo Bluetooth (seção 5B).
 
 2026-12-22: ajustamos a introdução e as seções 3, 4, 5 e 7 ao relatório opcional de dispositivo Bluetooth, acrescentamos detalhes à seção 5B e renomeamos um título da seção 6.
+
+2026-12-23: acrescentamos o campo opcional do nome do app ao formulário de marcas (seção 5A).
 
 
 ## 10. Contato

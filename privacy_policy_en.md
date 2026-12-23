@@ -10,7 +10,7 @@ Contact: alan.perius.mv@gmail.com
 
 BMSViewer is an Android app that connects over Bluetooth Low Energy (BLE) to the BMS (battery management system) of JK, LiTime, JBD and Daly batteries (read-only; LiTime, JBD and Daly are experimental), and reads Victron devices (experimental) from their Bluetooth advertisement, without connecting and without sending anything to the device; for this it needs the device's encryption key, obtained from VictronConnect. The app shows the data on screen. Optionally, you can turn on remote monitoring to send your readings, end-to-end encrypted, to another phone of yours or of someone you authorized (section 5). The app only sends read requests (for a JK BMS: device information and cell information; for a LiTime battery: one status request; for JBD and Daly BMSs: read requests only; for Victron devices: nothing is sent) and enables notifications. It never changes any BMS setting and never asks for Bluetooth pairing; if Android asks to pair, decline.
 
-Optionally, you can also accept usage statistics (section 6). They are off by default, carry no name, MAC address or readings, and they are sent only after you accept. Separately, if the app finds no battery after two searches, it offers a form where you can tell us the brand of your battery and of its BMS. Nothing in that form is sent unless you tap Send (section 5A). In versions with device identification, you can also send a report about a Bluetooth device the app did not recognize, only when you tap Send (section 5B).
+Optionally, you can also accept usage statistics (section 6). They are off by default, carry no name, MAC address or readings, and they are sent only after you accept. Separately, if the app finds no battery after two searches, it offers a form where you can tell us the brand of your battery and of its BMS and, optionally, the name of the app you use. Nothing in that form is sent unless you tap Send (section 5A). In versions with device identification, you can also send a report about a Bluetooth device the app did not recognize, only when you tap Send (section 5B).
 
 
 ## 1. Summary
@@ -63,7 +63,7 @@ Everything the app keeps on the phone is stored in the app's private storage:
 - On the viewing phone: a local, already decrypted copy of the readings received in the last 7 days, so the last reading can be shown offline.
 - If you use remote monitoring: its on/off setting, the list of authorized viewer phones, the random channel and viewer tokens, and the encryption keys. Android backup stays disabled, so these are not copied to the cloud.
 - Your choice about the usage statistics (on, off or not chosen yet). While they are on, the Google Analytics SDK also keeps its own identifier of this installation (the app instance ID) in the app's private storage.
-- The day on which you last sent a brand, as a number of days, and nothing else: it is used only to keep the brand-form offer hidden for 30 days. What you type in the form is kept only in memory while the app is open and is dropped when you close the app or after a successful send.
+- The day on which you last sent the brand form, as a number of days, and nothing else: it is used only to keep the brand-form offer hidden for 30 days. What you type in the form is kept only in memory while the app is open and is dropped when you close the app or after a successful send.
 - If you use the Bluetooth device report (section 5B): up to three day numbers (UTC) of your latest attempts to send a report, and nothing else. They are used only to limit this phone to 3 reports in 30 days. An attempt stays counted if the network or the server fails; it is not counted if the server rejects the report as invalid or because of a request limit. Older numbers are dropped at a later attempt.
 
 Apart from the Victron key (in the Keystore), the app does not encrypt data at rest; it relies on Android's app-private storage. Automatic Android backup (cloud and device-to-device transfer) is disabled for the app.
@@ -185,6 +185,8 @@ Changes to this policy will be published on this page with a new effective date.
 2026-12-21: described the optional Bluetooth device report (section 5B).
 
 2026-12-22: made the introduction and sections 3, 4, 5 and 7 consistent with the optional Bluetooth device report, added details to section 5B and renamed a heading in section 6.
+
+2026-12-23: added the optional app name field to the brand form (section 5A).
 
 
 ## 10. Contact
